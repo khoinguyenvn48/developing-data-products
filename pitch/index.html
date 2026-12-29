@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Will I See Old Faithful Erupt?</title>
+  <meta charset="utf-8">
+  <meta name="description" content="Will I See Old Faithful Erupt?">
+  <meta name="author" content="Xuan Khoi Nguyen">
+  <meta name="generator" content="slidify" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta http-equiv="X-UA-Compatible" content="chrome=1">
+  <link rel="stylesheet" href="libraries/frameworks/io2012/css/default.css" media="all" >
+  <link rel="stylesheet" href="libraries/frameworks/io2012/css/phone.css" 
+    media="only screen and (max-device-width: 480px)" >
+  <link rel="stylesheet" href="libraries/frameworks/io2012/css/slidify.css" >
+  <link rel="stylesheet" href="libraries/highlighters/highlight.js/css/tomorrow.css" />
+  <base target="_blank"> <!-- This amazingness opens all links in a new tab. -->  
+  
+  <!-- Grab CDN jQuery, fall back to local if offline -->
+  <script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.7.min.js"></script>
+  <script>window.jQuery || document.write('<script src="libraries/widgets/quiz/js/jquery.js"><\/script>')</script> 
+  <script data-main="libraries/frameworks/io2012/js/slides" 
+    src="libraries/frameworks/io2012/js/require-1.0.8.min.js">
+  </script>
+  
+  
+
+</head>
+<body style="opacity: 0">
+  <slides class="layout-widescreen">
+    
+    <!-- LOGO SLIDE -->
+        <slide class="title-slide segue nobackground">
+  
+  <hgroup class="auto-fadein">
+    <h1>Will I See Old Faithful Erupt?</h1>
+    <h2>A small Shiny app that tells visitors if it is worth waiting</h2>
+    <p>Xuan Khoi Nguyen<br/>December 29, 2026</p>
+  </hgroup>
+  
+  <article></article>  
+  
+</slide>
+    
+
+    <!-- SLIDES -->
+    <slide class="" id="slide-1" style="background:;">
+  
+  <hgroup>
+    <h2>The problem</h2>
+  </hgroup>
+  
+  <article data-timings="">
+    <style>
+slide h2, slide hgroup h2, .title-slide hgroup h1, .title-slide hgroup h2 { font-family: 'Open Sans', Arial, sans-serif !important; letter-spacing: -0.5px; }
+slide:not(.title-slide) h2 { color: #1864ab !important; }
+slide b, slide strong { font-weight: 700; }
+slide p, slide li { text-align: left; }
+.title-slide { background: #1864ab !important; }
+.title-slide hgroup h1, .title-slide hgroup h2, .title-slide p { color: #fff !important; }
+slides > slide:not(.nobackground):after { display: none !important; }
+img.chart { display: block; margin: 0 auto; max-width: 780px; }
+</style>
+
+<p>You reach the geyser. It erupted a while ago, and your bus leaves soon.</p>
+
+<p><strong>Should you wait, or go and see something else?</strong></p>
+
+<ul>
+<li>An average wait doesn&#39;t help much. Across 272 recorded eruptions, waits ran from 43 to 96 minutes.</li>
+<li>But there is a clue: the length of the <strong>last</strong> eruption tells you a lot about the next wait.</li>
+</ul>
+
+<p>The app turns that clue into one number: <strong>your chance of seeing it before you leave.</strong></p>
+
+  </article>
+  <!-- Presenter Notes -->
+  
+</slide>
+
+<slide class="" id="slide-2" style="background:;">
+  
+  <hgroup>
+    <h2>The clue: long eruption, long wait</h2>
+  </hgroup>
+  
+  <article data-timings="">
+    <pre><code class="r">fit &lt;- lm(waiting ~ eruptions, data = faithful)
+</code></pre>
+
+<p><img class="chart" src="assets/fig/clue-1.png" alt="Longer eruptions are followed by longer waits"></p>
+
+<p>Each extra minute of eruption adds about <strong>10.7 minutes</strong> of waiting. This explains <strong>81%</strong> of the variation.</p>
+
+  </article>
+  <!-- Presenter Notes -->
+  
+</slide>
+
+<slide class="" id="slide-3" style="background:;">
+  
+  <hgroup>
+    <h2>The calculation, run live in this slide</h2>
+  </hgroup>
+  
+  <article data-timings="">
+    <p>The last eruption lasted 4 minutes and started 30 minutes ago. You can stay 45 more.</p>
+
+<pre><code class="r">p  &lt;- predict(fit, data.frame(eruptions = 4), se.fit = TRUE)
+sd &lt;- sqrt(p$se.fit^2 + p$residual.scale^2)
+not_yet &lt;- function(t) pt((t - p$fit) / sd, p$df, lower.tail = FALSE)
+chance  &lt;- 1 - not_yet(30 + 45) / not_yet(30)
+round(100 * unname(chance))
+</code></pre>
+
+<pre><code>## [1] 41
+</code></pre>
+
+<p>So you have about a <strong>41% chance</strong>. The app does this again every time you move a slider.</p>
+
+  </article>
+  <!-- Presenter Notes -->
+  
+</slide>
+
+<slide class="" id="slide-4" style="background:;">
+  
+  <hgroup>
+    <h2>Try it</h2>
+  </hgroup>
+  
+  <article data-timings="">
+    <ul>
+<li><strong>Three sliders:</strong> last eruption, time since then, and time you can stay</li>
+<li><strong>One clear answer,</strong> with advice in plain words and a chart</li>
+<li><strong>Built-in help,</strong> so no statistics needed</li>
+</ul>
+
+<p><strong>Code:</strong> <a href="https://github.com/khoinguyenvn48/developing-data-products">github.com/khoinguyenvn48/developing-data-products</a></p>
+
+<p><small>The data is R&#39;s built-in <code>faithful</code> set from the 1980s. The geyser has slowed down since, so treat the app as a demonstration.</small></p>
+
+  </article>
+  <!-- Presenter Notes -->
+  
+</slide>
+
+    <slide class="backdrop"></slide>
+  </slides>
+  <div class="pagination pagination-small" id='io2012-ptoc' style="display:none;">
+    <ul>
+      
+    <li>
+      <a href="#" target="_self" rel='tooltip' 
+        data-slide=1 title='The problem'>
+         1
+      </a>
+    </li>
+    
+    <li>
+      <a href="#" target="_self" rel='tooltip' 
+        data-slide=2 title='The clue: long eruption, long wait'>
+         2
+      </a>
+    </li>
+    
+    <li>
+      <a href="#" target="_self" rel='tooltip' 
+        data-slide=3 title='The calculation, run live in this slide'>
+         3
+      </a>
+    </li>
+    
+    <li>
+      <a href="#" target="_self" rel='tooltip' 
+        data-slide=4 title='Try it'>
+         4
+      </a>
+    </li>
+    
+    </ul>
+  </div>  <!--[if IE]>
+    <script 
+      src="https://ajax.googleapis.com/ajax/libs/chrome-frame/1/CFInstall.min.js">  
+    </script>
+    <script>CFInstall.check({mode: 'overlay'});</script>
+  <![endif]-->
+</body>
+  <!-- Load Javascripts for Widgets -->
+  
+  <!-- LOAD HIGHLIGHTER JS FILES -->
+  <script src="libraries/highlighters/highlight.js/highlight.pack.js"></script>
+  <script>hljs.initHighlightingOnLoad();</script>
+  <!-- DONE LOADING HIGHLIGHTER JS FILES -->
+   
+  </html>

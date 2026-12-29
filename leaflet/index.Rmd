@@ -1,0 +1,56 @@
+---
+title: "Vietnam's World Heritage Sites"
+author: "Xuan Khoi Nguyen"
+date: "December 29, 2026"
+output:
+  html_document:
+    theme: flatly
+    code_folding: hide
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE)
+```
+
+Nine places in Vietnam are on the UNESCO World Heritage List. Click a marker to see what each one is and when it was listed. Use the box in the top right to change the background map or show only one type of site.
+
+```{r map, out.width="100%", fig.height=8}
+library(leaflet)
+
+sites <- read.csv(text = "
+name,lat,lng,year,type,about
+Complex of Hue Monuments,16.4698,107.5775,1993,Cultural,Capital of the Nguyen dynasty from 1802 to 1945
+Ha Long Bay and Cat Ba Archipelago,20.9000,107.1000,1994,Natural,Limestone islands rising from the sea. Cat Ba was added in 2023
+Hoi An Ancient Town,15.8770,108.3350,1999,Cultural,Trading port from the 15th to the 19th century
+My Son Sanctuary,15.7640,108.1240,1999,Cultural,Temple towers built by the Champa kingdom
+Phong Nha-Ke Bang National Park,17.5400,106.1500,2003,Natural,Ancient karst landscape with huge caves
+Imperial Citadel of Thang Long,21.0360,105.8400,2010,Cultural,Centre of power in Hanoi for almost 1000 years
+Citadel of the Ho Dynasty,20.0780,105.6050,2011,Cultural,Stone citadel built in 1397
+Trang An Landscape Complex,20.2570,105.8970,2014,Mixed,Karst peaks and rivers with traces of early people
+Yen Tu-Vinh Nghiem-Con Son-Kiep Bac Complex,21.1600,106.7200,2025,Cultural,Mountains and pagodas tied to Truc Lam Buddhism
+", strip.white = TRUE)
+
+type_colour <- c(Cultural = "#d95f02", Natural = "#1b9e77", Mixed = "#7570b3")
+
+m <- leaflet(sites, height = 620) |>
+  addProviderTiles(providers$CartoDB.Positron, group = "Light map") |>
+  addProviderTiles(providers$Esri.WorldImagery, group = "Satellite")
+
+for (t in names(type_colour)) {
+  m <- m |> addCircleMarkers(
+    data = sites[sites$type == t, ], lng = ~lng, lat = ~lat, group = t,
+    radius = 10, weight = 2, color = "white", opacity = 1,
+    fillColor = type_colour[[t]], fillOpacity = 0.9,
+    label = ~name,
+    popup = ~sprintf("<b>%s</b><br>Listed in %d (%s)<br>%s", name, year, type, about))
+}
+
+m |>
+  addLegend("bottomleft", colors = type_colour, labels = names(type_colour), title = "Type of site") |>
+  addLayersControl(baseGroups = c("Light map", "Satellite"),
+                   overlayGroups = names(type_colour),
+                   options = layersControlOptions(collapsed = FALSE)) |>
+  addScaleBar("bottomright")
+```
+
+Marker positions are approximate, because several sites cover a large area or more than one location. Site names and years follow the [UNESCO World Heritage List](https://whc.unesco.org/en/statesparties/vn).

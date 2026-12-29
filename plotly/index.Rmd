@@ -1,0 +1,60 @@
+---
+title: "Richer and Longer Lives"
+subtitle: "How 142 countries changed between 1952 and 2007"
+author: "Xuan Khoi Nguyen"
+date: "December 29, 2026"
+output:
+  ioslides_presentation:
+    widescreen: true
+    transition: faster
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, echo = FALSE)
+library(plotly)
+library(gapminder)
+cols <- c(Africa = "#e6550d", Americas = "#3182bd", Asia = "#d6336c",
+          Europe = "#2b8a3e", Oceania = "#7048e8")
+```
+
+## Press Play to watch 55 years go by
+
+```{r bubbles, out.width="100%"}
+plot_ly(gapminder, x = ~gdpPercap, y = ~lifeExp, size = ~pop, color = ~continent,
+        colors = cols, frame = ~year, ids = ~country, text = ~country,
+        hovertemplate = "%{text}<br>Income: $%{x:,.0f}<br>Life expectancy: %{y:.1f} years<extra></extra>",
+        type = "scatter", mode = "markers", height = 450, width = 960,
+        sizes = c(6, 60), marker = list(sizemode = "diameter", opacity = 0.7)) |>
+  layout(xaxis = list(type = "log", title = "Income per person (US$, log scale)",
+                      tickvals = c(300, 1000, 3000, 10000, 30000, 100000), tickformat = "$,.0f"),
+         yaxis = list(title = "Life expectancy (years)")) |>
+  animation_opts(700, redraw = FALSE) |>
+  animation_slider(currentvalue = list(prefix = "Year: ", font = list(color = "#495057"))) |>
+  config(displayModeBar = FALSE)
+```
+
+## Vietnam caught up fast
+
+```{r vietnam, out.width="100%"}
+world <- aggregate(lifeExp ~ year, gapminder, median)
+vn <- subset(gapminder, country == "Vietnam")
+plot_ly(height = 430, width = 960) |>
+  add_trace(data = world, x = ~year, y = ~lifeExp, name = "Median country",
+            type = "scatter", mode = "lines+markers", line = list(color = "#868e96"),
+            marker = list(color = "#868e96")) |>
+  add_trace(data = vn, x = ~year, y = ~lifeExp, name = "Vietnam",
+            type = "scatter", mode = "lines+markers", line = list(color = "#d6336c", width = 4),
+            marker = list(color = "#d6336c", size = 9)) |>
+  layout(xaxis = list(title = ""), yaxis = list(title = "Life expectancy (years)"),
+         hovermode = "x unified") |>
+  config(displayModeBar = FALSE)
+```
+
+Life expectancy in Vietnam rose from `r round(vn$lifeExp[1])` to `r round(tail(vn$lifeExp, 1))` years.
+
+## About the data
+
+- **Source:** the `gapminder` R package, based on data from Gapminder.org
+- **Covers:** 142 countries, every five years from 1952 to 2007
+- **Bubble size:** population
+- **Tip:** click a continent in the legend to hide or show it, and hover over a bubble to see the country
