@@ -33,7 +33,7 @@ Yen Tu-Vinh Nghiem-Con Son-Kiep Bac Complex,21.1600,106.7200,2025,Cultural,Mount
 type_colour <- c(Cultural = "#d95f02", Natural = "#1b9e77", Mixed = "#7570b3")
 
 m <- leaflet(sites, height = 620) |>
-  addProviderTiles(providers$CartoDB.Positron, group = "Light map") |>
+  addTiles(group = "Street map") |>
   addProviderTiles(providers$Esri.WorldImagery, group = "Satellite")
 
 for (t in names(type_colour)) {
@@ -47,7 +47,7 @@ for (t in names(type_colour)) {
 
 m |>
   addLegend("bottomleft", colors = type_colour, labels = names(type_colour), title = "Type of site") |>
-  addLayersControl(baseGroups = c("Light map", "Satellite"),
+  addLayersControl(baseGroups = c("Street map", "Satellite"),
                    overlayGroups = names(type_colour),
                    options = layersControlOptions(collapsed = FALSE)) |>
   addScaleBar("bottomright")
