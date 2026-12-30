@@ -9,7 +9,7 @@ shinyUI(fluidPage(
   titlePanel("Will I See Old Faithful Erupt?"),
   div(class = "howto",
       strong("How to use this app: "),
-      "you are standing at the Old Faithful geyser in Yellowstone. Set the three sliders on the left. ",
+      "you are standing at the Old Faithful geyser in Yellowstone. Set the three sliders. ",
       "The app works out your chance of seeing the next eruption before you have to leave. ",
       "Open the Help tab for more detail."),
   sidebarLayout(

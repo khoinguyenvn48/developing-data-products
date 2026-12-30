@@ -75,6 +75,8 @@ So you have about a **41% chance**. The app does this again every time you move 
 - **One clear answer,** with advice in plain words and a chart
 - **Built-in help,** so no statistics needed
 
+**App:** [Open the app on Posit Connect Cloud](https://01a2c53e-9d2d-d548-bbb3-a9d0c7bf661e.share.connect.posit.cloud/)
+
 **Code:** [github.com/khoinguyenvn48/developing-data-products](https://github.com/khoinguyenvn48/developing-data-products)
 
 <small>The data is R's built-in `faithful` set from the 1980s. The geyser has slowed down since, so treat the app as a demonstration.</small>
